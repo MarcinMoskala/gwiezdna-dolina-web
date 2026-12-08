@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Gwiezdna Dolina · Star Valley</title><meta name="description" content="Prosta gra strategiczna dla dzieci. A simple strategy game for kids.">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#8fd3f4}</style>
+<script>
+// Two builds of the same game: WebAssembly (faster) and JavaScript. Safari 27.2 computes floating-point values wrongly
+// in the WebAssembly build and draws nothing, and every browser on iPhone and iPad is Safari inside, so there the
+// JavaScript build runs. "?engine=js" or "?engine=wasm" forces one, for testing.
+(function () {
+    var ua = navigator.userAgent;
+    var forced = (location.search.match(/[?&]engine=(js|wasm)/) || [])[1];
+    var appleTouch = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var safari = /Safari\//.test(ua) && !/(Chrome|Chromium|Edg|OPR|Firefox)\//.test(ua);
+    var useJs = forced ? forced === "js" : appleTouch || safari;
+    var script = document.createElement("script");
+    script.src = (useJs ? "composeApp-js.js" : "composeApp.js") + "?v=ff1762e-1796734977";
+    document.head.appendChild(script);
+})();
+</script></head><body></body></html>
